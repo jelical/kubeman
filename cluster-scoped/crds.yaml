@@ -1,0 +1,2 @@
+# Placeholder for CRDs required by system components
+# Add CRD YAMLs here (cert-manager CRDs, prometheus CRDs, etc.)

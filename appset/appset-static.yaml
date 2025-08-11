@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: users-static-appset
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - repoUrl: git@github.com:example/team-a.git
+            repoName: team-a
+          - repoUrl: git@github.com:example/team-b.git
+            repoName: team-b
+  template:
+    metadata:
+      name: '{{repoName}}'
+    spec:
+      project: default
+      source:
+        repoURL: '{{repoUrl}}'
+        path: deploy
+        targetRevision: main
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{repoName}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true

@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ingress-nginx
+  namespace: argocd
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ingress-nginx
+  source:
+    repoURL: 'git@github.com:jelical/kubeman.git'
+    path: charts/ingress-nginx
+    targetRevision: main
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
